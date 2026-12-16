@@ -14,20 +14,14 @@ import com.margelo.nitro.nitrogooglesso.NitroGoogleSsoOnLoad;
 import java.util.HashMap;
 import java.util.function.Supplier;
 
-public class NitroGoogleSsoPackage extends TurboReactPackage {
-  @Nullable
-  @Override
-  public NativeModule getModule(@NonNull String name, @NonNull ReactApplicationContext reactContext) {
-    return null;
-  }
+class NitroGoogleSsoPackage extends TurboReactPackage {
+    override fun getModule(name: String, reactContext: ReactApplicationContext): NativeModule? = null
+   
+    override fun getReactModuleInfoProvider(): ReactModuleInfoProvider = ReactModuleInfoProvider { emptyMap() }
 
-  @NonNull
-  @Override
-  public ReactModuleInfoProvider getReactModuleInfoProvider() {
-    return HashMap::new;
-  }
-
-  static {
-    NitroGoogleSsoOnLoad.initializeNative();
-  }
+    companion object {
+        init {
+            NitroGoogleSsoOnLoad.initializeNative();
+        }
+    }
 }
